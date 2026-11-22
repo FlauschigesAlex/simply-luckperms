@@ -29,7 +29,7 @@ internal object LuckPermsEvents {
             scheduleSync { Bukkit.getOnlinePlayers()
                 .filter { it.hasGroup(event.group) }
                 .userPaired()
-                .forEach { (player, user) ->
+                .forEach { [player, user] ->
                     LuckPermsAPI.attemptUpdateEverything(player, user)
                 }
             }

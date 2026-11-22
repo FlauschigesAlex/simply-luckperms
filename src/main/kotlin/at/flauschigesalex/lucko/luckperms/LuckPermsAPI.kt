@@ -28,7 +28,7 @@ object LuckPermsAPI {
     
     internal fun updateByGroup(group: Group) {
         Bukkit.getOnlinePlayers().filter { it.hasGroup(group) }
-            .userPaired().forEach { (player, user) ->
+            .userPaired().forEach { [player, user] ->
                 this.attemptUpdateEverything(player, user)
             }
         
@@ -54,7 +54,7 @@ object LuckPermsAPI {
      * @see SLPWaypointUpdateEvent
      */
     fun attemptUpdateEverything() {
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdateEverything(player, user)
         }
     }
@@ -70,11 +70,11 @@ object LuckPermsAPI {
      * @see SLPWaypointUpdateEvent
      */
     fun attemptUpdateEverything(player: Player, user: User) {
+        this.attemptUpdateDisplayName(player, user)
         this.attemptUpdatePlayerListOrder(player, user)
         this.attemptUpdatePlayerListName(player, user)
         this.attemptUpdateTeam(player, user)
         this.attemptUpdateWaypoint(player, user)
-        this.attemptUpdateDisplayName(player, user)
     }
 
     /**
@@ -87,7 +87,7 @@ object LuckPermsAPI {
      */
     fun attemptUpdatePlayerListOrder() {
         if (SimpleLuckoConfig.useTabDisplay.not()) return
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdatePlayerListOrder(player, user)
         }
     }
@@ -115,7 +115,7 @@ object LuckPermsAPI {
      */
     fun attemptUpdatePlayerListNames() {
         if (SimpleLuckoConfig.useTabDisplay.not()) return
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdatePlayerListName(player, user)
         }
     }
@@ -143,7 +143,7 @@ object LuckPermsAPI {
      */
     fun attemptUpdateDisplayNames() {
         if (SimpleLuckoConfig.useDisplayName.not()) return
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdateDisplayName(player, user)
         }
     }
@@ -171,7 +171,7 @@ object LuckPermsAPI {
      */
     fun attemptUpdateTeams() {
         if (SimpleLuckoConfig.useScoreboardTeams.not()) return
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdateTeam(player, user)
         }
     }
@@ -199,7 +199,7 @@ object LuckPermsAPI {
      */
     fun attemptUpdateWaypoints() {
         if (SimpleLuckoConfig.useWaypointColor.not()) return
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             this.attemptUpdateWaypoint(player, user)
         }
     }
@@ -231,7 +231,7 @@ object LuckPermsAPI {
      * @see SLPWaypointUpdateEvent
      */
     fun updateEverything() {
-        Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) ->
+        Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] ->
             updatePlayerListOrder(player, user)
             updatePlayerListName(player, user)
             updateWaypoint(player, user)
@@ -239,7 +239,7 @@ object LuckPermsAPI {
         }
         updateTeams()
     }
-    /**
+    /**S
      * Applies all display updates directly for one player and LuckPerms user.
      * This method does not call the cancellable [SLPFieldAttemptUpdateEvent].
      *
@@ -251,11 +251,11 @@ object LuckPermsAPI {
      * @see SLPWaypointUpdateEvent
      */
     fun updateEverything(player: Player, user: User) {
+        updateDisplayName(player, user)
         updatePlayerListOrder(player, user)
         updatePlayerListName(player, user)
         updateWaypoint(player, user)
         updateTeam(player, user)
-        updateDisplayName(player, user)
     }
 
     /**
@@ -265,7 +265,7 @@ object LuckPermsAPI {
      * @see SLPFieldAttemptUpdateEvent
      * @see SLPPlayerListOrderUpdateEvent
      */
-    fun updatePlayerListOrder() = Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) -> updatePlayerListOrder(player, user) }
+    fun updatePlayerListOrder() = Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] -> updatePlayerListOrder(player, user) }
     private fun updatePlayerListOrder(player: Player, user: User) {
         val weight = user.cachedData.metaData.getMetaValue("weight")?.toIntOrNull() ?: 0
         val event = SLPPlayerListOrderUpdateEvent(player, weight).apply { callEvent() }
@@ -279,7 +279,7 @@ object LuckPermsAPI {
      * @see SLPFieldAttemptUpdateEvent
      * @see SLPPlayerListNameUpdateEvent
      */
-    fun updatePlayerListNames() = Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) -> updatePlayerListName(player, user) }
+    fun updatePlayerListNames() = Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] -> updatePlayerListName(player, user) }
 
     /**
      * Applies the player list name directly for one player using [MiniMessage](https://docs.advntr.dev/minimessage/index.html) formatting.
@@ -316,7 +316,7 @@ object LuckPermsAPI {
      * @see SLPFieldAttemptUpdateEvent
      * @see SLPDisplayNameUpdateEvent
      */
-    fun updateDisplayNames() = Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) -> updateDisplayName(player, user) }
+    fun updateDisplayNames() = Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] -> updateDisplayName(player, user) }
 
     /**
      * Applies the display name directly for one player using [MiniMessage](https://docs.advntr.dev/minimessage/index.html) formatting.
@@ -342,7 +342,7 @@ object LuckPermsAPI {
      * @see SLPFieldAttemptUpdateEvent
      * @see SLPScoreboardTeamUpdateEvent
      */
-    fun updateTeams() = Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) -> updateTeam(player, user) }
+    fun updateTeams() = Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] -> updateTeam(player, user) }
 
     /**
      * Applies the scoreboard team directly for one player using LuckPerms group and meta values.
@@ -398,7 +398,7 @@ object LuckPermsAPI {
      * @see SLPFieldAttemptUpdateEvent
      * @see SLPWaypointUpdateEvent
      */
-    fun updateWaypoints() = Bukkit.getOnlinePlayers().userPaired().forEach { (player, user) -> updateWaypoint(player, user) }
+    fun updateWaypoints() = Bukkit.getOnlinePlayers().userPaired().forEach { [player, user] -> updateWaypoint(player, user) }
 
     /**
      * Applies the locator bar waypoint color directly for one player.

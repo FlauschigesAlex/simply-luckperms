@@ -10,7 +10,7 @@ import at.flauschigesalex.lucko.utils.scheduleAsync
 
 object SimpleLuckoConfig {
     
-    private const val VERSION = 2
+    private const val VERSION = 3
     
     private val file: FileManager = FileManager(SimpleLuckoPlugin.instance.dataFolder, "config.json")
     private lateinit var json: JsonManager
@@ -114,6 +114,13 @@ object SimpleLuckoConfig {
         set(value) { json.set("config.companion.visibility", value) }
 
     /**
+     * How long to wait before updating a companion.
+     */
+    var companionUpdateDelay: Long
+        get() = json.getLong("config.companion.awaitTick") ?: 1
+        set(value) { json.set("config.companion.awaitTick", value) }
+
+    /**
      * Saves the current configuration if it has changed.
      *
      * @param async Whether the save should be scheduled asynchronously.
@@ -140,6 +147,10 @@ object SimpleLuckoConfig {
         
         if (_configVersion == 1) {
             companionVisibility = PlayerCompanionVisibility.VANILLA
+            _configVersion++
+        }
+        if (_configVersion == 2) {
+            companionUpdateDelay = 1
             _configVersion++
         }
         

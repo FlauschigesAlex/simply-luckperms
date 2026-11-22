@@ -22,13 +22,19 @@ import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.uuid.Uuid
 
+/**
+ * Companions are Text-Display's that are displayed above a players name.
+ * @see [SimpleLuckoConfig.companionVisibility]
+ * @see register
+ * @see PlayerCompanion.updateOrSpawn
+ */
 @Suppress("unused")
 object PlayerCompanions {
     val displays: Set<PlayerCompanionDisplay>
         field = mutableSetOf<PlayerCompanionDisplay>()
     
     init {
-        this.register(PlayerCompanionDisplay("displayName") { player ->
+        this.register(PlayerCompanionDisplay("displayName", 0u) { player ->
             val user = player.luckPermsUser ?: return@PlayerCompanionDisplay
             
             val meta = user.meta
@@ -46,9 +52,24 @@ object PlayerCompanions {
             
             this.text(base)
         })
-        this.register(PlayerCompanionDisplay("displayName1") { player -> 
-            this.text(Component.text("test-text").color(TextColor.color(100, 0, 0)))
-        })
+
+        // Handle companion visibility (vanish)
+        Bukkit.getScheduler().runTaskTimer(SimpleLuckoPlugin.instance, { it ->
+            Bukkit.getOnlinePlayers().mapNotNull { 
+                val cached = this.getCached(it) ?: return@mapNotNull null
+                it to cached
+            }.forEach { [player, companion] ->
+                if (player.isOnline.not()) return@forEach
+                if (companion.entities.isEmpty()) return@forEach
+
+                Bukkit.getOnlinePlayers().forEach { online ->
+                    companion.entities.values.forEach { companion ->
+                        if (online.canSee(player)) online.showEntity(SimpleLuckoPlugin.instance, companion)
+                        else online.hideEntity(SimpleLuckoPlugin.instance, companion)
+                    }
+                }
+            }
+        }, 0, SimpleLuckoConfig.companionUpdateDelay)
     }
     
     fun register(display: PlayerCompanionDisplay) {
@@ -61,12 +82,17 @@ object PlayerCompanions {
         displays -= display
     }
     
-    operator fun get(player: Player): PlayerCompanion {
+    fun getCached(player: Player): PlayerCompanion? {
         val identifier = CacheIdentifier<PlayerCompanion>(player.uuid)
         val cached = Cache[identifier]
         
-        if (cached != null) return cached
-        
+        return cached
+    }
+    
+    operator fun get(player: Player): PlayerCompanion {
+        this.getCached(player)?.let { return it }
+
+        val identifier = CacheIdentifier<PlayerCompanion>(player.uuid)
         val companion = PlayerCompanion(player.uuid)
         Cache.put(identifier, companion)
         return companion
@@ -87,7 +113,7 @@ data class PlayerCompanion(
     var isAlive: Boolean = false
         private set
     
-    private val entities = mutableMapOf<PlayerCompanionDisplay, TextDisplay>()
+    internal val entities = mutableMapOf<PlayerCompanionDisplay, TextDisplay>()
     private fun getEntity(
         display: PlayerCompanionDisplay,
         player: Player
@@ -144,7 +170,7 @@ data class PlayerCompanion(
         if (SimpleLuckoConfig.companionVisibility == PlayerCompanionVisibility.VANILLA)
             return
         
-        PlayerCompanions.displays.toSet().forEachIndexed { index, display ->
+        PlayerCompanions.displays.sortedBy { it.priority }.forEachIndexed { index, display ->
             val textDisplay = getEntity(display, player)
             
             context(player, display) {

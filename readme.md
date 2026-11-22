@@ -55,14 +55,14 @@ Recommended Version: Paper 1.21.11 (or newer)
 
 ## Configuration file
 SimplyLuckPerms uses a configuration file to enable/disable features.
-<br>**If you want to make any changes to the config, create one at `plugins/simply-luckperms/config.json`.**
+<br>**If you want to make any changes to the config, modify it at `plugins/simply-luckperms/config.json`.**
 <br>By default, all features are enabled; you can disable them by setting the corresponding option to `false` in the configuration file.
 ### REMOVE COMMENTS BEFORE APPLYING CONFIG
 
 ```json
 {
   "config": {
-    "_version": 2,
+    "_version": 3,
     "_node": {
       "awaitTick": 5 // The delay (in ticks) to wait after luckperms recalculates the holder's permissions.
     },
@@ -70,6 +70,7 @@ SimplyLuckPerms uses a configuration file to enable/disable features.
       "visibility": "VANILLA" // VANILLA - Default nametag handling;
                               // ALWAYS - Always show overriden nametag;
                               // EXCLUDE_OWN - Only show overriden nametag for other players.
+      "awaitTick": 1 // The delay (in ticks) to refresh companions (latency for vanish etc.). Increase this value if you experience lag.
     },
     "display": {
       "chat": {
@@ -135,8 +136,7 @@ Overrides can be used to modify specific fields for a holder such as their chat 
 ## Developer API
 ### Only available for version 1.4.0 or newer!
 Simply-LuckPerms supports modifications through external plugins using this provided library.
-+ [Learn more the library](https://github.com/FlauschigesAlex/simply-luckperms/releases/tag/v1.4.0)
-+ [Learn more about version 1.4.0](https://modrinth.com/plugin/simply-luckperms/version/1.4.0)
++ [Learn more the library & events (1.4.0)](https://github.com/FlauschigesAlex/simply-luckperms/releases/tag/v1.4.0)
 
 ### Maven
 Repository: 

@@ -1,11 +1,12 @@
 {
   "config": {
-    "_version": 2,
+    "_version": 3,
     "_node": {
       "awaitTick": 5
     },
     "companion": {
-      "visibility": "VANILLA"
+      "visibility": "VANILLA",
+      "awaitTick": 1
     },
     "display": {
       "chat": {

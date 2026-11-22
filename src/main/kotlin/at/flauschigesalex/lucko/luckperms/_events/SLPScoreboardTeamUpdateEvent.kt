@@ -6,13 +6,13 @@ import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.entity.Player
 import org.bukkit.event.HandlerList
 
-@Suppress("unused")
 /**
  * Called when a scoreboard team is updated for a player.
  * @param color The display color of the team.
  * @see [MiniMessage](https://docs.advntr.dev/minimessage/index.html)
  * @see NamedTextColor
  */
+@Suppress("unused")
 class SLPScoreboardTeamUpdateEvent internal constructor(
     player: Player,
     /**
