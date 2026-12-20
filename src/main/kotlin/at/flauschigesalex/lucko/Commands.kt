@@ -14,59 +14,58 @@ import at.flauschigesalex.lucko.utils.sendTranslated
 internal object Commands {
     
     init {
-        CommandBuilder("slp-config") {
-            this.permission(Permissions.CONFIG)
+        CommandBuilder("simply-luckperms") {
+            this.alias("slp", "simply-lp")
+            
+            this.argument("config", LiteralArgumentType.literal()) {
+                this.permission(Permissions.CONFIG)
+                
+                this.argument("reload", LiteralArgumentType.literal()) {
+                    this.execute { (val sender) ->
+                        SimpleLuckoConfig.reloadConfig()
+                        LuckPermsAPI.attemptUpdateEverything()
+
+                        sender.sendTranslated("config.reload")
+                    }
+                }
+            }
             
             this.argument("reload", LiteralArgumentType.literal()) {
-                
-                this.execute { context ->
-                    val sender = context.sender
+                this.permission(Permissions.RELOAD)
 
-                    SimpleLuckoConfig.reloadConfig()
-                    LuckPermsAPI.attemptUpdateEverything()
-                    
-                    sender.sendTranslated("config.reload")
+                this.argument("enum", EnumArgumentType.enum(UpdateField::class.java)) {
+                    this.execute { (val sender, val arguments) ->
+                        val field = arguments.byType<UpdateField>()?.value ?: return@execute
+
+                        field.invoke()
+                        sender.sendTranslated("reload.${field.name.lowercase()}.try")
+                    }
+                }
+                this.argument("all", LiteralArgumentType.literal()) {
+                    this.execute { (val sender) ->
+                        LuckPermsAPI.attemptUpdateEverything()
+                        sender.sendTranslated("reload.all.try")
+                    }
                 }
             }
-        }
-
-        CommandBuilder("slp-reload") {
-            this.permission(Permissions.RELOAD)
             
-            this.argument("enum", EnumArgumentType.enum(UpdateField::class.java)) {
-                this.execute { context ->
-                    val sender = context.sender
-                    val field = context.arguments.byType<UpdateField>()?.value ?: return@execute
+            this.argument("docs", LiteralArgumentType.literal()) {
+                this.execute { (val sender) ->
 
-                    field.invoke()
-                    sender.sendTranslated("reload.${field.name.lowercase()}.try")
+                    val docs = "https://github.com/FlauschigesAlex/simply-luckperms/blob/master/readme.md"
+                    sender.sendTranslated("version.current", "<aqua>" + SimpleLuckoPlugin.instance.pluginMeta.version + "</aqua>") {
+                        "<gray>$it"
+                    }
+                    val clicky = "<dark_aqua><b>" + Translate.translate("docs.click_me", sender.locale) + "<reset>"
+                    sender.sendTranslated("docs", clicky) {
+                        "<gray><click:open_url:$docs><hover:show_text:'<aqua>$docs'>$it<reset>"
+                    }
                 }
             }
-            this.argument("all", LiteralArgumentType.literal()) {
-                this.execute { context ->
-                    val sender = context.sender
-
-                    LuckPermsAPI.attemptUpdateEverything()
-                    sender.sendTranslated("reload.all.try")
-                }
-            }
-        }
-
-        CommandBuilder("slp-docs") {
-            this.alias("simply-luckperms", "slp")
             
-            this.execute { context ->
-                val sender = context.sender
-
-                LuckPermsAPI.attemptUpdateEverything()
-                
-                val docs = "https://github.com/FlauschigesAlex/simply-luckperms/blob/master/readme.md"
+            this.execute { (val sender) ->
                 sender.sendTranslated("version.current", "<aqua>" + SimpleLuckoPlugin.instance.pluginMeta.version + "</aqua>") {
                     "<gray>$it"
-                }
-                val clicky = "<dark_aqua><b>" + Translate.translate("docs.click_me", sender.locale) + "<reset>"
-                sender.sendTranslated("docs", clicky) {
-                    "<gray><click:open_url:$docs><hover:show_text:'<aqua>$docs'>$it<reset>"
                 }
             }
         }

@@ -2,14 +2,13 @@ package at.flauschigesalex.lucko.luckperms.companion
 
 import at.flauschigesalex.lib.base.cache.Cache
 import at.flauschigesalex.lib.base.cache.CacheIdentifier
+import at.flauschigesalex.lib.minecraft.paper.base.utils.extensions.uuid
 import at.flauschigesalex.lucko.SimpleLuckoPlugin
 import at.flauschigesalex.lucko.config.SimpleLuckoConfig
 import at.flauschigesalex.lucko.luckperms.luckPermsUser
 import at.flauschigesalex.lucko.luckperms.meta
 import at.flauschigesalex.lucko.utils.MiniMessage
-import at.flauschigesalex.lucko.utils.uuid
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.format.TextColor
 import org.bukkit.Bukkit
 import org.bukkit.Color
 import org.bukkit.GameMode

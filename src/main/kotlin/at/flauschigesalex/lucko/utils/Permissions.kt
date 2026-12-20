@@ -6,12 +6,12 @@ package at.flauschigesalex.lucko.utils
 object Permissions {
     
     /**
-     * Grants access to the `/slp-config` command.
+     * Grants access to the `/slp config reload` command.
      */
     const val CONFIG = "slp.config"
     
     /**
-     * Grants access to the `/slp-reload` command.
+     * Grants access to the `/slp reload [...]` command.
      */
     const val RELOAD = "slp.reload"
 }
