@@ -13,7 +13,7 @@ You may download the latest (release) version from [Modrinth](https://modrinth.c
 - [Paper](https://papermc.io/software/paper/) Versions: 1.21.10 - 26.3
 - [PurpurMC](https://purpurmc.org/) Versions: 1.21.10 - 26.3
 
-Recommended Version: Paper 1.21.11 (or newer)
+Recommended Version: Paper 26.2 (or newer)
 <br>Although simply-luckperms may work on other platforms or versions, I do not guarantee for their stability or functionality.
 
 ## Setup
@@ -108,9 +108,9 @@ SimplyLuckPerms uses a configuration file to enable/disable features.
 ### REMOVE COMMENTS BEFORE APPLYING CONFIG
 
 ## Commands
-`/slp-config reload` - Reloads the configuration file. (Permission `slp.config`)<br>
-`/slp-reload <field>` - Reloads the provided display field. (Permission `slp.reload`)<br>
-`/slp-docs` - Displays a link to the latest documentation for simply-luckperms. (No permission required)
+`/slp config reload` - Reloads the configuration file. (Permission `slp.config`)<br>
+`/slp reload <field>` - Reloads the provided display field. (Permission `slp.reload`)<br>
+`/slp docs` - Displays a link to the latest documentation for simply-luckperms. (No permission required)
 
 ## Builtin Fields & Meta Fields
 LuckPerm's fields are based on `holders`, which are either players or groups.
@@ -137,6 +137,7 @@ Overrides can be used to modify specific fields for a holder such as their chat 
 ### Only available for version 1.4.0 or newer!
 Simply-LuckPerms supports modifications through external plugins using this provided library.
 + [Learn more the library & events (1.4.0)](https://github.com/FlauschigesAlex/simply-luckperms/releases/tag/v1.4.0)
++ [Learn more about player-companions (1.6.0)](https://github.com/FlauschigesAlex/simply-luckperms/releases/tag/v1.6.0)
 
 ### Maven
 Repository: 
